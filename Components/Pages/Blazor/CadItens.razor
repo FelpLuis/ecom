@@ -1,0 +1,50 @@
+﻿@page "/Blazor/CadItens"
+
+<h3>Produtos - Informações </h3>
+
+Nome : @Produtos.Nome
+<br />
+Descriço : @Produtos.Descricao
+<br />
+Preço : @Produtos.Preco
+<br />
+Insira o Valor:
+<input type="number" @bind-value="@Produtos.Preco" @bind:event="oninput" />
+<br />
+Quantidade em Estoque : @Produtos.Estoque
+<br />
+Insira Quantidade do Estoque :
+<input type="number" @bind-value="@Produtos.Estoque" @bind:event="oninput" />
+<br />
+Status : @(Produtos.Ativo ? "Ativo" : "Inativo")
+<br />
+Produto está ativo :
+<input type="checkbox" @bind="Produtos.Ativo" />
+<br />  
+Propriedades do Produto: 
+<select>
+    @foreach(var prop in Produtos.Prop_Produtos)
+    {
+        <option value="@prop.Key">@prop.Value </option>
+    }
+
+</select>
+
+
+@code {
+    Models.Produtos Produtos = new()
+    {
+        Nome = "Produto 1",
+        Preco = 10.99,
+        Descricao = "Descrição do Produto 1",
+        Estoque = 2,
+        Ativo = true,
+        Prop_Produtos = new List<Models.Prop_Produtos>()
+        {
+            new Models.Prop_Produtos {Id =1 , Key= "Color", Value="Vermelho"},
+            new Models.Prop_Produtos {Id =2 , Key="Size", Value="20oz"},
+            new Models.Prop_Produtos {Id =3 , Key="Flavor", Value="Rosa"},
+        }
+    };
+}
+
