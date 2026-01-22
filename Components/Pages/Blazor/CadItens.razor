@@ -4,7 +4,7 @@
 
 <div class="row">
     <div class="col-6 border p-3"> 
-        <h3 class=" text-primary">Propriedade do Produto </h3>
+        <h3 class=" text-primary">Edite o Produto </h3>
         <hr />
 
         Insira o Valor:
@@ -31,12 +31,19 @@
             }
 
         </select>
+        <br />
+        <br />
 
         @if (!string.IsNullOrEmpty(SelectedProp))
         {
             <p>A Propriedade Selecionada tem o Valor:  @Produtos.Prop_Produtos.FirstOrDefault(unit => unit.Value == SelectedProp).Value</p>
         }
+        <br />
 
+        <_BotaoDelComponent ProdutoId="@Produtos.Id">
+        </_BotaoDelComponent>
+
+        <input type="button" class="btn btn-success" style="width:100px" value="Adicionar" />
     </div>
     
     <div class="col-6 border p-3"> 
@@ -56,13 +63,49 @@
         
     </div>
 
+    <div class="col-12 p-4">
+        <h2 class="text-success">Tabela de Produtos</h2>
+        <table class=" table table-striped">
+                        <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Descrição</th>
+                    <th>Preço</th>
+                    <th>Quantidade Estoque</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Lista_Produtos)
+                {
+                    <tr>
+                        <td><input type="text" @bind="item.Nome" @bind:event="oninput" /></td>
+                        <td><input type="text" @bind="item.Descricao" @bind:event="oninput" /></td>
+                        <td><input type="text" @bind="item.Preco" @bind:event="oninput" /></td>
+                        <td><input type="text" @bind="item.Estoque" @bind:event="oninput" /></td>
+                        <td><input type="checkbox" @bind="item.Ativo" @bind:event="oninput" /></td>
+                    </tr>
+                }
+            </tbody
+        </table>
+        <br /><br />    
+
+        <h2> Sumario de Produtos  </h2>
+
+        @foreach(var item in Lista_Produtos)
+        {
+            <div>
+                <strong>Nome:</strong> @item.Nome <br />
+                <strong>Descrição:</strong> @item.Descricao <br />
+                <strong>Preço:</strong> @item.Preco <br />
+                <strong>Estoque:</strong> @item.Estoque <br />
+                <strong>Status:</strong> @(item.Ativo ? "Ativo" : "Inativo") <br />
+                <hr />
+            </div>
+        }
+
+    </div>
 </div>
-
-
-
-
-
-
 
 @code {
     private string SelectedProp = "";
@@ -76,11 +119,41 @@
         Ativo = true,
         Prop_Produtos = new List<Models.Prop_Produtos>()
         {
-            new Prop_Produtos {Id =1 , Key= "Cor", Value="Vermelho"},
-            new Prop_Produtos {Id =2 , Key="Peso", Value="500g"},
-            new Prop_Produtos {Id =3 , Key="Sabor", Value="Acerola"},
+            new Prop_Produtos {Id =1 , Key= "Cor", Value="Amarelo"},
+            new Prop_Produtos {Id =2 , Key="Peso", Value="500ml"},
+            new Prop_Produtos {Id =3 , Key="Sabor", Value="Energetico"},
         }
     };
+
+     private void RemoverProduto(int id)
+         {
+            var produtoToRemove = Lista_Produtos.FirstOrDefault(p => p.Id == id);
+            if (produtoToRemove != null)
+            {
+                Lista_Produtos.Remove(produtoToRemove);
+            }
+         }
+
+    List<Produtos> Lista_Produtos = new();
+
+        protected override void OnInitialized()
+         {
+            Lista_Produtos.Add(new()
+                {
+                    Nome = "Produto 1",
+                    Preco = 10.99,
+                    Descricao = "Descrição do Produto 1",
+                    Estoque = 2,
+                    Ativo = true,
+                    Prop_Produtos = new List<Prop_Produtos>()
+                {
+                    new Prop_Produtos {Id =1 , Key= "Cor", Value="Amarelo"},
+                    new Prop_Produtos {Id =2 , Key="Peso", Value="500ml"},
+                    new Prop_Produtos {Id =3 , Key="Sabor", Value="Energetico"},
+                }
+                });
+         }
+
+        
 }
 
-    
