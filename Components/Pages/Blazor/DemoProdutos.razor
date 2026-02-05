@@ -1,0 +1,56 @@
+﻿@page "/Blazor/DemoProdutos"
+
+<h2 class="text-primary">DemoProdutos</h2>
+<div class="p-2 mt-2">
+    <div class="row">
+        @foreach(var item in Lista_Produtos)
+        {
+            <div class="bg-light border col-6 ">
+                <h4 class="text-secondary"> Produto @item.Nome </h4>
+                Nome - :@item.Nome
+                <br />
+                Mostrar Propriedades :
+                <input type="checkbox" @bind="item.Ativo" />
+
+                @if (item.Ativo)
+                {
+                    @foreach(var Prop in item.Prop_Produtos)
+                    {
+                        <div>
+                            <b>@Prop.Key :</b> @Prop.Value
+                        </div>
+                    }
+
+                }
+                <br />
+                
+            </div>
+        }
+    </div>
+
+</div>
+@code {
+
+     List<Produtos> Lista_Produtos = new();
+
+        protected override void OnInitialized()
+         {
+            Lista_Produtos.Add(new()
+                {
+                    Nome = "Produto 1",
+                    Preco = 10.99,
+                    Descricao = "Descrição do Produto 1",
+                    Estoque = 2,
+                    Ativo = true,
+                    Prop_Produtos = new List<Prop_Produtos>()
+                {
+                    new Prop_Produtos {Id =1 , Key= "Cor", Value="Amarelo"},
+                    new Prop_Produtos {Id =2 , Key="Peso", Value="500ml"},
+                    new Prop_Produtos {Id =3 , Key="Sabor", Value="Energetico"},
+                }
+                });
+
+        }
+
+ 
+}

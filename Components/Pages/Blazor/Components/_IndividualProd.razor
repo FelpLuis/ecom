@@ -1,0 +1,25 @@
+﻿<div class="bg-light border col-6" @onclick="ProdutoSelecionadoUpdated(Produtos.Nome)">
+    <h4 class="text-secondary"> Produto @Produtos.Id </h4>
+    Nome - :@Produtos.Nome
+    <br />
+    Mostrar Propriedades :
+    <input type="checkbox" @bind="Produtos.Ativo" />
+    @if (Produtos.Ativo)
+    {
+        @foreach(var Prop in Produtos.Prop_Produtos)
+        {
+            <div>
+                <b>@Prop.Key :</b> @Prop.Value
+            </div>
+        }
+    }
+    <br />
+</div>
+
+@code {
+    private async Task ProdutoSelecionadoUpdated(MouseEventArgs args, string produtoNome)
+    {
+        await OnSelectedProductChange.InvokeAsync(produtoNome);
+    }
+
+}
